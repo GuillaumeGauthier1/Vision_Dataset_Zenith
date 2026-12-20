@@ -1,0 +1,18 @@
+# Extra deer models (CC-BY: credit the authors). Downloaded from the Objaverse mirror (Hugging Face
+# allenai/objaverse) of Sketchfab models. raw/<uid>.glb = https://sketchfab.com/3d-models/<uid>
+
+01f33919650c421e91666908db8c421e  "Deer" by aeonfitzgerald (https://sketchfab.com/aeonfitzgerald), CC Attribution, 11210 faces
+1b5a7d6628ba41a58b5f48c4e52d4eeb  "Doe Model" by felifan (https://sketchfab.com/felifan), CC Attribution, 43484 faces
+2205809f7e61444db62640b2d02c89f3  "deer_full body" by zcxsad1 (https://sketchfab.com/zcxsad1), CC Attribution, 13232 faces
+339b8902625e4f458882aeb764ecfb0c  "Little Buck 2.0" by TheCaitasaurus (https://sketchfab.com/thecaitasaurus), CC Attribution, 3658 faces
+43431f19525f4d6984522b285977c48f  "Deer. or "Horse" if you are Hong Kong police" by MaximilianY. (https://sketchfab.com/MaximilianY.), CC Attribution, 1530 faces
+6dcc0df864ef43fdba0e40af7f083802  "Stylized Deer" by Ianenvart (https://sketchfab.com/Ianchiu0103), CC Attribution-ShareAlike, 16772 faces
+e607cac1413a45e499bffa50f26ea00e  "Vertebrado - Mamífero - Alce" by ivi (https://sketchfab.com/ivi555), CC Attribution, 44592 faces
+
+# Realistic models (downloaded by hand from Sketchfab; Meshy_AI_* generated with Meshy from a Canadian Tire Flambeau decoy photo, training use only)
+"Realistic Deer" (https://skfb.ly/oHEYJ) by pighunt3r15 is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
+"Realistic Whitetailed deer / free commercial use" (https://skfb.ly/pMSZz) by avatarka is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
+"🦌White-tailed deer" (https://skfb.ly/pQxZN) by Fayer Wildlife 3D is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
+"Mule Deer" (https://skfb.ly/pQISJ) by Fayer Wildlife 3D is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
+"deer" (https://skfb.ly/oD9LY) by neighbor is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
+"Roe deer" (https://skfb.ly/pQynu) by Fayer Wildlife 3D is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).

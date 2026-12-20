@@ -1,0 +1,94 @@
+# Deer detector + keyboard teleop for the Keen-Kestrel Gazebo sim (make t1 / make gazebo DRONE=hexa).
+#   make up        (or: xhost +SI:localuser:root && docker compose up)
+# All containers use the host network and Keen-Kestrel's DDS settings, so they see the sim's topics.
+name: deer-ros
+
+# Same DDS settings as Keen-Kestrel's .env: domain 3, CycloneDDS, not localhost-only.
+# KK_ROS_DOMAIN_ID (not ROS_DOMAIN_ID) so a ROS variable of your shell can't leak in by accident.
+x-ros-env: &ros-env
+  ROS_DOMAIN_ID: ${KK_ROS_DOMAIN_ID:-3}
+  RMW_IMPLEMENTATION: rmw_cyclonedds_cpp
+  ROS_LOCALHOST_ONLY: "0"
+  DISPLAY: ${DISPLAY}
+  XAUTHORITY: /tmp/.Xauthority
+  QT_X11_NO_MITSHM: "1"     # OpenCV window over X11 from a container
+
+x-node: &node
+  build:
+    context: .
+    dockerfile: docker/Dockerfile
+  image: deer-ros:latest
+  network_mode: host        # DDS discovery + MAVLink TCP 5763 on the host, like Keen-Kestrel
+  ipc: host
+  volumes:
+    - ./nodes:/nodes:ro
+    - /tmp/.X11-unix:/tmp/.X11-unix
+    - ${XAUTHORITY:-$HOME/.Xauthority}:/tmp/.Xauthority:ro
+
+services:
+  # YOLO on /camera/image -> /deer/detections + /deer/image_annotated + a window.
+  detector:
+    <<: *node
+    container_name: deer-detector
+    gpus: all
+    environment:
+      <<: *ros-env
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility,graphics
+    volumes:
+      - ./nodes:/nodes:ro
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - ${XAUTHORITY:-$HOME/.Xauthority}:/tmp/.Xauthority:ro
+      - ../deer_dataset_generation/runs:/models:ro     # trained weights
+    command: >
+      python3 /nodes/deer_detector.py --ros-args
+      -p model:=/models/${RUN:-yolo26s_1280_v5}/weights/best.pt
+
+  # Human-in-the-loop survey: click the deer on the video -> ground positions, 10 m clusters, tags, report.
+  # Uses /drone/telemetry from teleop. Session + report in ./survey (kept across restarts).
+  survey:
+    <<: *node
+    container_name: deer-survey
+    environment:
+      <<: *ros-env
+    volumes:
+      - ./nodes:/nodes:ro
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - ${XAUTHORITY:-$HOME/.Xauthority}:/tmp/.Xauthority:ro
+      - ./survey:/survey
+      - ${KEEN_KESTREL:-../Keen-Kestrel}/worlds:/kk_worlds:ro    # terrain tiles of the sim's site
+    command: >
+      python3 /nodes/deer_survey.py --ros-args
+      -p team:=${TEAM:-zenith}
+      -p terrain_site:=${TERRAIN-/kk_worlds/medicine_hat}
+
+  # Keyboard window: fly the Hexa (MAVLink, GUIDED mode), move the gimbal, zoom. Publishes /drone/telemetry.
+  teleop:
+    <<: *node
+    container_name: deer-teleop
+    environment:
+      <<: *ros-env
+    command: python3 /nodes/drone_teleop.py --ros-args -p mavlink_url:=${MAVLINK_URL:-tcp:127.0.0.1:5763}
+
+  # ROS /camera/zoom (std_msgs/Float64) -> Gazebo zoom plugin of the D-80 camera (gz.msgs.Double).
+  # Reuses Keen-Kestrel's image (+ 3 missing message packages) and its ROS workspace volume (ros_gz_bridge).
+  zoom_bridge:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.zoom_bridge
+    image: deer-zoom-bridge:latest
+    container_name: deer-zoom-bridge
+    network_mode: host
+    ipc: host
+    environment:
+      <<: *ros-env
+    volumes:
+      - keen-kestrel_ardu_ws:/ardu_ws:ro
+    command: >
+      bash -c 'source /opt/ros/humble/setup.bash && source /ardu_ws/install/setup.bash &&
+      ros2 run ros_gz_bridge parameter_bridge
+      /model/zenith_hexa/sensor/camera/zoom/cmd_zoom@std_msgs/msg/Float64]gz.msgs.Double
+      --ros-args -r /model/zenith_hexa/sensor/camera/zoom/cmd_zoom:=/camera/zoom'
+
+volumes:
+  keen-kestrel_ardu_ws:
+    external: true            # created by Keen-Kestrel (make up / make init)

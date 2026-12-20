@@ -1,0 +1,10 @@
+[project]
+name = "aeac-deer-rfdetr"
+version = "0.1.0"
+description = "RF-DETR training on the deer dataset, in its own environment (rfdetr pulls opencv-python-headless, which clashes with Ultralytics' opencv-python)"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "rfdetr[train]>=1.12",
+    "torch>=2.8",       # same rule as ../pyproject.toml: >= 2.7 for recent GPUs
+    "torchvision",
+]

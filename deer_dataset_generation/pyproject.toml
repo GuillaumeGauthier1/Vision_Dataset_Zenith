@@ -1,0 +1,10 @@
+[project]
+name = "aeac-deer-training"
+version = "0.1.0"
+description = "Train YOLO on the synthetic AEAC deer dataset (generation itself runs with Isaac Sim's python.sh)"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "ultralytics>=8.4",
+    "torch>=2.8",       # >= 2.7 needed for recent GPUs (sm_120); PyPI Linux wheels ship CUDA 12.8+
+    "torchvision",
+]

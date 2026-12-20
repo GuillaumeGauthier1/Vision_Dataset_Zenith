@@ -1,0 +1,48 @@
+# Symlinks to sibling repos (separate git repos, Keen-Kestrel is a team repo)
+/Keen-Kestrel
+/aeac-2027
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Model weights (pretrained downloads + trained models)
+*.pt
+*.onnx
+*.engine
+
+# Logs
+*.log
+
+# Secrets / local settings
+.env
+.env.*
+.claude/settings.local.json
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+
+# Survey sessions and reports (deer_detection_ros2: make survey)
+deer_detection_ros2/survey/
+
+# Run outputs: logs, pid files, nohup output
+logs/
+*.pid
+*.out
+nohup.out
+
+# Jupyter / tooling caches
+.ipynb_checkpoints/
+.cache/
+
+# Competition / vendor documents (not ours to redistribute)
+*.pdf

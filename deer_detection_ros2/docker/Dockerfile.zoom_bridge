@@ -1,0 +1,9 @@
+# Zoom bridge: Keen-Kestrel's image + the 3 message packages its ros_gz_bridge needs.
+# (Keen-Kestrel installs them inside its running container with rosdep during `make init`, not in the
+#  image, so a fresh container from the image can't start parameter_bridge without them.)
+FROM keen-kestrel
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        ros-humble-actuator-msgs ros-humble-gps-msgs ros-humble-vision-msgs \
+    && rm -rf /var/lib/apt/lists/*
+USER dev
